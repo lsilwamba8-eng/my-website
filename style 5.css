@@ -1,0 +1,175 @@
+/* Basic reset & variables */
+:root{
+  --bg:#edf4ec;
+  --text:#0f172a;
+  --muted:#f2f8f5;
+  --accent:#0ea5a4;
+  --accent-2:#f59e0b;
+  --container:1200px;
+  --radius:10px;
+  --max-width:1100px;
+  --gap:1.25rem;
+  --shadow: 0 6px 20px rgba(15,23,42,0.08);
+  --hero-height:400px; /* fixed hero height */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; }
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+}
+
+/* Utility */
+.container{ max-width:var(--container); margin:0 auto; padding:1rem; }
+.section{ padding:2rem 0; }
+.section-title{ font-size:1.375rem; margin-bottom:0.85rem; }
+/* Skip link */
+.skip-link{
+  position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;
+}
+.skip-link:focus{
+  position:static;width:auto;height:auto;padding:0.5rem 1rem;margin:0.5rem;border-radius:6px;background:#111;color:#fff;z-index:100;
+}
+
+/* Header */
+.site-header{ border-bottom:1px solid #eef2f7; background:#013704; position:sticky; top:0; z-index:90; }
+.header-inner{ display:flex; align-items:center; gap:1rem; justify-content:space-between; padding:0.75rem 0; }
+.brand{ display:flex; align-items:center; gap:0.5rem; text-decoration:none; color:var(--text); }
+.brand img{ width:36px;height:36px;border-radius:6px;object-fit:cover; }
+.brand-text{ font-weight:700; letter-spacing:0.2px;color: #edf4ec; }
+.main-nav ul{ list-style:none; display:flex; gap:1rem; margin:0; padding:0; }
+.main-nav a{ text-decoration:none; color:var(--muted); font-weight:600; padding:0.35rem 0.5rem; border-radius:6px; }
+.main-nav a:hover, .main-nav a:focus{ color:rgb(230, 140, 14); background:rgba(103, 94, 72, 0.06); outline:none; }
+
+.header-cta .btn{ white-space:nowrap; }
+
+/* Buttons */
+.btn{ display:inline-block; padding:0.5rem 0.9rem; border-radius:8px; text-decoration:none; font-weight:600; border:1px solid transparent; }
+.btn-primary{ background:var(--accent); color:#fff; }
+.btn-outline{ background:transparent; color:var(--text); border:1px solid #e6eef0; }
+.btn-ghost{ background:transparent; color:var(--text); border:1px solid transparent; box-shadow:none; }
+
+/* Hero */
+.hero{ position:relative; overflow:hidden; min-height:var(--hero-height); display:flex; align-items:center; color:#fff; }
+.hero-media{
+  position:absolute; inset:0; background-position:center; background-size:cover; filter:brightness(0.6);
+  -webkit-filter:brightness(0.6); height:var(--hero-height);
+}
+.hero-content{ position:relative; z-index:2; padding:2rem 1rem; max-width:var(--max-width); margin:auto; text-align:center; }
+.hero h1{ font-size:2rem; margin:0 0 0.5rem; line-height:1.05; }
+.hero .lead{ color:rgba(255,255,255,0.9); margin-bottom:1rem; }
+.hero-actions .btn{ margin-right:0.5rem; }
+
+/* Grid utilities */
+.grid{ display:grid; gap:var(--gap); }
+.grid-3{ grid-template-columns: repeat(3, 1fr); }
+
+/* Cards */
+.card, .tour-card{ background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+.card img, .tour-card img{ width:100%; height:180px; object-fit:cover; display:block; }
+.card{ padding:1rem; text-align:left; }
+.card h3{ margin:0.5rem 0; }
+.card p{ color:var(--muted); }
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+/* Tour cards more detailed */
+.tour-card{ display:flex; flex-direction:column; }
+.tour-body{ padding:1rem; display:flex; flex-direction:column; gap:0.6rem; flex:1; }
+.tour-card .tour-cta{ margin-top:auto; display:flex; gap:0.5rem; }
+.muted{ color:var(--muted); font-size:0.95rem; }
+
+/* Gallery masonry */
+.gallery .masonry{ display:grid; grid-template-columns: repeat(3, 1fr); gap:0.5rem; }
+.gallery figure{ margin:0; overflow:hidden; border-radius:8px; }
+.gallery img{ width:100%; height:220px; object-fit:cover; display:block; }
+
+/* Itinerary */
+.itinerary{ padding-left:1.1rem; color:var(--text); }
+
+/* FAQ */
+.faq dt{ font-weight:700; margin-top:0.75rem; }
+.faq dd{ margin:0 0 0.5rem 0.5rem; color:var(--muted); }
+
+/* Footer */
+.site-footer{ border-top:1px solid #eef2f7; padding:1.5rem 0; margin-top:2rem; background:#fff; }
+.footer-inner{ display:flex; gap:1rem; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; }
+.footer-nav ul{ list-style:none; display:flex; gap:0.75rem; padding:0; margin:0; }
+.footer-nav a{ color:var(--muted); text-decoration:none; }
+.footer-meta{ color:var(--muted); }
+
+/* Responsive */
+@media (max-width: 980px){
+  .grid-3{ grid-template-columns: repeat(2, 1fr); }
+  .gallery .masonry{ grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px){
+  .header-inner{ flex-direction:row; gap:0.6rem; }
+  .main-nav{ display:none; } /* minimal mobile nav for this no-js example */
+  .grid-3{ grid-template-columns: 1fr; }
+  .hero h1{ font-size:1.5rem; }
+  .hero-content{ padding:1rem; }
+  .gallery .masonry{ grid-template-columns: 1fr; }
+  .card img, .tour-card img{ height:160px; }
+}
+:focus{ outline: 3px solid rgba(14,165,164,0.15); outline-offset:2px; }
+
+ footer {
+        background: #000b30;
+        color: white;
+        padding: 35px 25px;
+        text-align: center;
+      }
+
+      footer h3 {
+        margin-bottom: 8px;
+      }
+
+      footer p {
+        color: #aebdb4;
+        font-size: 14px;
+      }
+
+      .copyright {
+        margin-top: 20px;
+        font-size: 13px;
+        color: #7e9187;
+      }
+      .social-icons {
+      display: flex;
+      gap: 30px;
+      
+}
+
+      .social-icons a {
+
+      font-size: 30px;
+      text-decoration: none;
+      color: rgb(2, 204, 167);
+      transition: 0.3s;
+      }
+
+      .social-icons a:hover {
+      transform: scale(1.2);
+      }
+
+      .social-icons a:nth-child(1):hover {
+      color: #E1306C;
+      }
+
+      .social-icons a:nth-child(2):hover {
+      color: #1877F2;
+      }
+
+      .social-icons a:nth-child(3):hover {
+      color: #25D366;
+      }
